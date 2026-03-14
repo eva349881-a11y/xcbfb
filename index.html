@@ -1,0 +1,1084 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>QuarthCloob · правила видны на телефоне</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== ОСНОВНЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #eef2f7;
+            color: #19212c;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.2s;
+            line-height: 1.5;
+        }
+
+        body.dark {
+            background: #0e0e17;
+            color: #edf2f9;
+        }
+
+        /* ===== ШАПКА — СТАБИЛЬНАЯ ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 95, 95, 0.25);
+            padding: 0.6rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            width: 100%;
+        }
+
+        body.dark .header {
+            background: rgba(10, 15, 28, 0.85);
+            border-bottom-color: #ff6f6f40;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            gap: 0.8rem;
+        }
+
+        .top-tabs {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        .top-tab {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 600;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .top-tab:hover {
+            opacity: 1;
+            border-bottom-color: #ff6565;
+        }
+
+        .top-tab.active {
+            opacity: 1;
+            border-bottom-color: #ff3a3a;
+        }
+
+        .ip-block {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 140, 140, 0.15);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #ff8a8a50;
+            flex-shrink: 0;
+        }
+
+        .ip-address {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #d63030, #f36f3a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        body.dark .ip-address {
+            background: linear-gradient(135deg, #ffaeae, #ffbb8a);
+            -webkit-background-clip: text;
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: rgba(255, 255, 240, 0.2);
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .theme-btn:hover {
+            background: rgba(255, 100, 100, 0.35);
+            transform: rotate(20deg);
+        }
+
+        /* Адаптация для планшетов и телефонов */
+        @media (max-width: 800px) {
+            .top-tab span {
+                display: none;
+            }
+            .top-tab i {
+                font-size: 1.3rem;
+            }
+            .top-tab::after {
+                content: attr(data-short);
+                margin-left: 0.2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 0.5rem 1rem;
+            }
+            .top-tabs {
+                gap: 0.8rem;
+            }
+            .ip-block {
+                padding: 0.2rem 0.8rem;
+            }
+            .ip-address {
+                font-size: 1rem;
+            }
+            .theme-btn {
+                font-size: 1.5rem;
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .ip-address {
+                font-size: 0.9rem;
+            }
+            .top-tab i {
+                font-size: 1.1rem;
+            }
+            .top-tab::after {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ===== ОСНОВНОЙ МАКЕТ ===== */
+        .main-layout {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .section-menu {
+            flex: 0 0 260px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 40px;
+            padding: 1.5rem 0.5rem;
+            border: 1px solid rgba(255, 120, 120, 0.25);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
+            height: fit-content;
+        }
+
+        body.dark .section-menu {
+            background: rgba(22, 28, 45, 0.8);
+            border-color: #ff5e5e40;
+        }
+
+        .section-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 1rem 1.8rem;
+            margin: 0.2rem 0;
+            border: none;
+            background: transparent;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: inherit;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-btn.active {
+            background: linear-gradient(95deg, #ff4f4f20, #ff914d20);
+            opacity: 1;
+            border-left: 5px solid #ff5e5e;
+            font-weight: 700;
+        }
+
+        body.dark .section-btn.active {
+            background: #2a2a44;
+            border-left-color: #ff8a8a;
+        }
+
+        .section-btn:hover {
+            opacity: 1;
+            background: rgba(255, 120, 120, 0.2);
+        }
+
+        .content-area {
+            flex: 1;
+            min-height: 500px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ff416c, #ff8c5a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .donate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+        }
+
+        .donate-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            box-shadow: 0 12px 30px -6px #ff638050;
+            transition: 0.25s ease;
+        }
+
+        body.dark .donate-card {
+            background: rgba(28, 33, 48, 0.8);
+            border-color: #ff777750;
+            box-shadow: 0 15px 30px -8px #0b0b15;
+        }
+
+        .donate-card:hover {
+            transform: translateY(-6px);
+            border-color: #ff7b7b;
+            box-shadow: 0 30px 40px -10px #ff416c;
+        }
+
+        .card-info {
+            flex: 1;
+        }
+
+        .title-with-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .title-with-icon i {
+            font-size: 2.4rem;
+            width: 2.4rem;
+            text-align: center;
+            color: #ff7b7b;
+            filter: drop-shadow(0 4px 8px rgba(255, 80, 80, 0.5));
+        }
+
+        body.dark .title-with-icon i {
+            color: #ffaeae;
+            filter: drop-shadow(0 4px 8px #b3002d80);
+        }
+
+        .card-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .price-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            margin-bottom: 2px;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #c03939, #ff6b4a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.dark .price {
+            background: linear-gradient(145deg, #ffb6b6, #ffbc84);
+            -webkit-background-clip: text;
+        }
+
+        .buy-button {
+            background: linear-gradient(135deg, #ff416c, #ff552b);
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px #ff416caa;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            white-space: nowrap;
+        }
+
+        .buy-button:hover {
+            background: linear-gradient(135deg, #ff552b, #ff416c);
+            box-shadow: 0 12px 25px #ff2e4d;
+            transform: scale(1.02);
+        }
+
+        /* ===== СТИЛИ ДЛЯ ПРАВИЛ (без ограничения высоты) ===== */
+        .rules-container {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 2rem 2.5rem;
+            border: 1px solid rgba(255, 120, 120, 0.3);
+            box-shadow: 0 20px 40px -12px rgba(255, 80, 80, 0.2);
+            /* Убраны ограничения высоты и прокрутка — контент виден полностью */
+        }
+
+        body.dark .rules-container {
+            background: rgba(20, 25, 40, 0.7);
+            border-color: #ff777750;
+        }
+
+        .rules-section {
+            margin-bottom: 2rem;
+        }
+        .rules-section h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #d64040;
+            margin-bottom: 1rem;
+            border-left: 6px solid #ff5e5e;
+            padding-left: 1rem;
+        }
+        body.dark .rules-section h3 {
+            color: #ffaeae;
+        }
+        .rules-section ul, .rules-section ol {
+            padding-left: 2rem;
+            margin: 0.8rem 0;
+        }
+        .rules-section li {
+            margin: 0.6rem 0;
+            line-height: 1.5;
+            font-size: 1rem;
+        }
+        .rules-section p {
+            margin: 1rem 0;
+        }
+        .rule-note {
+            background: rgba(255, 220, 220, 0.3);
+            border-radius: 20px;
+            padding: 1rem 2rem;
+            font-style: italic;
+            border-left: 5px solid #ff4f4f;
+        }
+        body.dark .rule-note {
+            background: #282842;
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 30px 60px rgba(255, 70, 70, 0.3);
+            border: 1px solid rgba(255, 100, 100, 0.4);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        body.dark .modal {
+            background: rgba(20, 25, 40, 0.98);
+            border-color: #ff7777;
+            box-shadow: 0 30px 60px #b3002d50;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.8rem;
+            font-size: 2rem;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .modal-icon i {
+            font-size: 3.2rem;
+            color: #ff7b7b;
+            filter: drop-shadow(0 4px 8px rgba(255, 80, 80, 0.5));
+        }
+
+        body.dark .modal-icon i {
+            color: #ffaeae;
+        }
+
+        .modal-header h2 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #ff416c, #ff8c5a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(145deg, #c03939, #ff6b4a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-field {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            opacity: 0.8;
+        }
+
+        .modal-field input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 100, 100, 0.5);
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+            color: inherit;
+        }
+
+        body.dark .modal-field input {
+            background: rgba(30, 35, 55, 0.7);
+            border-color: #ff7777;
+            color: #edf2f9;
+        }
+
+        .modal-field input:focus {
+            border-color: #ff416c;
+            box-shadow: 0 0 0 3px #ff416c30;
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1.8rem 0;
+        }
+
+        .checkbox-field input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .modal-submit {
+            background: linear-gradient(135deg, #ff416c, #ff552b);
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.4rem;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 8px 18px #ff416caa;
+            transition: 0.2s;
+        }
+
+        .modal-submit:hover {
+            background: linear-gradient(135deg, #ff552b, #ff416c);
+            box-shadow: 0 12px 25px #ff2e4d;
+        }
+
+        /* Страница поддержки */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .support-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            box-shadow: 0 12px 30px -6px #ff638050;
+            transition: 0.25s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        body.dark .support-card {
+            background: rgba(28, 33, 48, 0.8);
+            border-color: #ff777750;
+        }
+
+        .support-card:hover {
+            transform: translateY(-6px);
+            border-color: #ff7b7b;
+            box-shadow: 0 30px 40px -10px #ff416c;
+        }
+
+        .support-card i {
+            font-size: 3.5rem;
+            color: #ff7b7b;
+            margin-bottom: 1rem;
+        }
+
+        body.dark .support-card i {
+            color: #ffaeae;
+        }
+
+        .support-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .support-card p {
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .support-card .contact-info {
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(145deg, #c03939, #ff6b4a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            word-break: break-all;
+        }
+
+        .support-note {
+            background: rgba(255, 220, 220, 0.3);
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 1.1rem;
+            border-left: 5px solid #ff4f4f;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle at 20% 20%, #ff737330, transparent 70%);
+            bottom: 0;
+            right: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body.dark .bg-glow {
+            background: radial-gradient(circle at 80% 10%, #cc444420, transparent 70%);
+        }
+
+        /* Адаптация левого меню и контента */
+        @media (max-width: 900px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .section-menu {
+                flex: auto;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+                padding: 1rem;
+            }
+            .section-btn {
+                width: auto;
+                padding: 0.8rem 1.5rem;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-layout {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+            .donate-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .donate-card {
+                padding: 1.2rem 1.5rem;
+            }
+            .title-with-icon i {
+                font-size: 2rem;
+                width: 2rem;
+            }
+            .card-info h3 {
+                font-size: 1.6rem;
+            }
+            .price {
+                font-size: 1.6rem;
+            }
+            .buy-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 1rem;
+            }
+            .page-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+            .rules-container {
+                padding: 1.5rem; /* чуть меньше отступы на мобильных */
+            }
+            .modal {
+                padding: 1.8rem;
+            }
+            .modal-header h2 {
+                font-size: 1.8rem;
+            }
+            .modal-icon i {
+                font-size: 2.5rem;
+            }
+            .modal-price {
+                font-size: 1.8rem;
+            }
+            .support-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="top-tabs">
+                <a href="https://vk.ru/club236631021" class="top-tab" target="_blank" rel="noopener" data-short="VK"><i class="fab fa-vk"></i><span>Группа VK</span></a>
+                <button class="top-tab" id="supportTab" data-short="Подд."><i class="fas fa-headset"></i><span>Поддержка</span></button>
+                <button class="top-tab" id="rulesTab" data-short="Прав."><i class="fas fa-scroll"></i><span>Правила</span></button>
+                <a href="https://t.me/Quarthclub" class="top-tab" target="_blank" rel="noopener" data-short="TG"><i class="fab fa-telegram"></i><span>Телеграм</span></a>
+            </div>
+            <div class="ip-block">
+                <span class="ip-address" onclick="copyIP()" title="Скопировать IP">mc.QuаrthCloob.net</span>
+                <button class="theme-btn" id="themeToggle" aria-label="Переключить тему">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <aside class="section-menu">
+            <button class="section-btn active" data-page="privileges"><i class="fas fa-crown"></i> Привилегии</button>
+            <button class="section-btn" data-page="don-currency"><i class="fas fa-gem"></i> Рубины</button>
+            <button class="section-btn" data-page="cases"><i class="fas fa-box"></i> Кейсы</button>
+            <button class="section-btn" data-page="other"><i class="fas fa-ellipsis-h"></i> Разное</button>
+        </aside>
+
+        <main class="content-area" id="contentArea"></main>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon"></div>
+                <h2 id="modalTitle">Покупка</h2>
+            </div>
+            <div class="modal-price" id="modalPrice">0 ₽</div>
+            <div class="modal-field">
+                <label>Ник игрока</label>
+                <input type="text" id="nickname" placeholder="Ваш ник в Minecraft">
+            </div>
+            <div class="modal-field">
+                <label>Электронная почта</label>
+                <input type="email" id="email" placeholder="your@email.com">
+            </div>
+            <div class="checkbox-field">
+                <input type="checkbox" id="agree">
+                <label for="agree">Я согласен с правилами и обработкой данных</label>
+            </div>
+            <button class="modal-submit" id="modalSubmit">Оплатить</button>
+        </div>
+    </div>
+
+    <script>
+        const themeBtn = document.getElementById('themeToggle');
+        const body = document.body;
+        function setThemeIcon() {
+            themeBtn.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+        }
+        setThemeIcon();
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            setThemeIcon();
+        });
+
+        window.copyIP = function() {
+            const ip = document.querySelector('.ip-address').innerText;
+            navigator.clipboard?.writeText(ip).then(() => {
+                alert('IP скопирован: ' + ip);
+            }).catch(() => alert('Не удалось скопировать :('));
+        };
+
+        // Модальное окно
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalSubmit = document.getElementById('modalSubmit');
+
+        function openModal(productName, price, iconHtml) {
+            modalTitle.innerText = `Покупка ${productName}`;
+            modalPrice.innerText = price;
+            modalIcon.innerHTML = iconHtml || '<i class="fas fa-box"></i>';
+            modalOverlay.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modalOverlay.style.display = 'none';
+            document.getElementById('nickname').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('agree').checked = false;
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        modalSubmit.addEventListener('click', () => {
+            const nick = document.getElementById('nickname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const agree = document.getElementById('agree').checked;
+
+            if (!nick || !email || !agree) {
+                alert('Пожалуйста, заполните ник и email, а также подтвердите согласие.');
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                alert('Введите корректный email.');
+                return;
+            }
+            alert(`Заявка отправлена!\nТовар: ${modalTitle.innerText}\nНик: ${nick}\nEmail: ${email}\nЧек будет отправлен на почту.`);
+            closeModal();
+        });
+
+        document.getElementById('contentArea').addEventListener('click', (e) => {
+            const buyBtn = e.target.closest('.buy-button');
+            if (buyBtn) {
+                const card = buyBtn.closest('.donate-card');
+                if (card) {
+                    const titleElem = card.querySelector('.card-info h3');
+                    const priceElem = card.querySelector('.price');
+                    const iconElem = card.querySelector('.title-with-icon i');
+                    if (titleElem && priceElem) {
+                        const productName = titleElem.innerText.trim();
+                        const price = priceElem.innerText.trim();
+                        const iconHtml = iconElem ? iconElem.outerHTML : '<i class="fas fa-box"></i>';
+                        openModal(productName, price, iconHtml);
+                    }
+                }
+            }
+        });
+
+        // Данные страниц
+        const pages = {
+            privileges: `
+                <h2 class="page-title"><i class="fas fa-crown"></i> Привилегии</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-user-astronaut"></i><h3>Гость</h3></div><div class="price-label">ЦЕНА</div><span class="price">15 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-coins"></i><h3>Купец</h3></div><div class="price-label">ЦЕНА</div><span class="price">20 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-bomb"></i><h3>Крипер</h3></div><div class="price-label">ЦЕНА</div><span class="price">50 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-user-tie"></i><h3>Дворянин</h3></div><div class="price-label">ЦЕНА</div><span class="price">79 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-star"></i><h3>Элита</h3></div><div class="price-label">ЦЕНА</div><span class="price">129 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-gem"></i><h3>Призма</h3></div><div class="price-label">ЦЕНА</div><span class="price">179 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-hammer"></i><h3>Архитектор</h3></div><div class="price-label">ЦЕНА</div><span class="price">329 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-dragon"></i><h3>Титан</h3></div><div class="price-label">ЦЕНА</div><span class="price">499 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-shield-halved"></i><h3>Легионер</h3></div><div class="price-label">ЦЕНА</div><span class="price">749 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-hat-wizard"></i><h3>Архимаг</h3></div><div class="price-label">ЦЕНА</div><span class="price">990 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-crown"></i><h3>Властитель</h3></div><div class="price-label">ЦЕНА</div><span class="price">1489 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ 11 привилегий — от эконома до элиты ✦</p>
+            `,
+            'don-currency': `
+                <h2 class="page-title"><i class="fas fa-gem"></i> Рубины</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cube"></i><h3>Рубины x150</h3></div><div class="price-label">ЦЕНА</div><span class="price">59 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x500</h3></div><div class="price-label">ЦЕНА</div><span class="price">99 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x1500</h3></div><div class="price-label">ЦЕНА</div><span class="price">225 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x2500</h3></div><div class="price-label">ЦЕНА</div><span class="price">349 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x5000</h3></div><div class="price-label">ЦЕНА</div><span class="price">649 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Рубины x10000</h3></div><div class="price-label">ЦЕНА</div><span class="price">1199 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ Пополните баланс рубинов ✦</p>
+            `,
+            'cases': `
+                <h2 class="page-title"><i class="fas fa-box"></i> Кейсы с префиксом</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cube"></i><h3>Префикс-кейс (1 шт.)</h3></div><div class="price-label">ЦЕНА</div><span class="price">29 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes"></i><h3>Префикс-кейсы (5 шт.)</h3></div><div class="price-label">ЦЕНА</div><span class="price">99 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-cubes-stack"></i><h3>Префикс-кейсы (15 шт.)</h3></div><div class="price-label">ЦЕНА</div><span class="price">199 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ Открой кейс и получи уникальный префикс ✦</p>
+            `,
+            'other': `
+                <h2 class="page-title"><i class="fas fa-ellipsis-h"></i> Разное</h2>
+                <div class="donate-grid">
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-tag"></i><h3>Собственный ТИТУЛ в чате</h3></div><div class="price-label">ЦЕНА</div><span class="price">249 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-lock-open"></i><h3>Разбан</h3></div><div class="price-label">ЦЕНА</div><span class="price">199 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-globe"></i><h3>Разбан по IP</h3></div><div class="price-label">ЦЕНА</div><span class="price">259 ₽</span></div><button class="buy-button">Купить</button></div>
+                    <div class="donate-card"><div class="card-info"><div class="title-with-icon"><i class="fas fa-comment-slash"></i><h3>Размут</h3></div><div class="price-label">ЦЕНА</div><span class="price">99 ₽</span></div><button class="buy-button">Купить</button></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; opacity:0.6;">✦ Услуги для комфортной игры ✦</p>
+            `,
+            'support': `
+                <h2 class="page-title"><i class="fas fa-headset"></i> Служба поддержки</h2>
+                <div class="support-grid">
+                    <a href="https://vk.ru/club236631021" class="support-card" target="_blank" rel="noopener">
+                        <i class="fab fa-vk"></i>
+                        <h3>ВКонтакте</h3>
+                        <p>Напишите нам в сообщения группы</p>
+                        <div class="contact-info">vk.ru/club236631021</div>
+                    </a>
+                    <a href="https://t.me/Quarthclub" class="support-card" target="_blank" rel="noopener">
+                        <i class="fab fa-telegram"></i>
+                        <h3>Telegram</h3>
+                        <p>Оперативная поддержка в Telegram</p>
+                        <div class="contact-info">@Quarthclub</div>
+                    </a>
+                </div>
+                <div class="support-note">
+                    <i class="fas fa-info-circle" style="margin-right: 8px;"></i>
+                    Среднее время ответа: до 2 часов в рабочее время (10:00–22:00 МСК).<br>
+                    По вопросам покупок прикладывайте скриншот чека.
+                </div>
+            `,
+            'rules': `
+                <h2 class="page-title"><i class="fas fa-scroll"></i> Правила сервера</h2>
+                <div class="rules-container">
+                    <div class="rules-section">
+                        <h3>1. Общие положения</h3>
+                        <ul>
+                            <li><strong>1.1.</strong> Регистрируясь на Проекте, Вы соглашаетесь со всеми правилами данного списка, правами, описанными ниже, и обязанностями.</li>
+                            <li><strong>1.1.1</strong> Регистрируясь на Проекте, Вы соглашаетесь с обработкой Администрацией Ваших персональных данных, т.е. совершение, в том числе следующих действий: обработку (включая сбор, систематизацию, накопление, хранение, уточнение (обновление, изменение), использование, обезличивание, блокирование, уничтожение персональных данных).</li>
+                            <li><strong>1.2.</strong> Право использования всех сервисов Проекта предоставляется Администрацией на бесплатной основе, за исключением дополнительных функций (приобретаемых на платной основе и активируемых путем активации дополнительных возможностей в серверной версии (плагины) игры). Использование бесплатного функционала предоставляется в текущей форме, не гарантируя 100%-ую правильность работы. Игровые вещи, способности и т.п., утерянные в связи с ненадлежащей работой неоплачиваемых сервисов, не возвращаются.</li>
+                            <li><strong>1.3.</strong> Настоящие правила могут быть изменены Администрацией без какого-либо предварительного уведомления. Игрок обязуется проверять данные правила на предмет изменений не менее чем один раз в семь дней. В случае, если такой проверки не будет произведено в указанные сроки, а игрок продолжает пользоваться сервисом игры, считается, что игрок ознакомлен и согласен с данными правилами в их изменённой за это время версии.</li>
+                            <li><strong>1.4.</strong> Оплата дополнительных частей программного продукта производится только на официальном сайте Проекта, находящимся по адресу <strong>САЙТ КУПИ</strong> (далее — «сайт») в валюте – российский рубль. Зачисление средств производится с помощью агрегатора платежей в любой валюте по месту нахождения пользователя, конвертируемой самим агрегатором в российские рубли.</li>
+                            <li><strong>1.5.</strong> Правообладателями дополнительных частей продукта являются их авторы. Использование этих частей Администрацией осуществляется на основе соглашения о свободном распространении и использовании.</li>
+                            <li><strong>1.6.</strong> Незнание настоящих правил не освобождает от ответственности.</li>
+                            <li><strong>1.7.</strong> Цель данных правил – защита интересов пользователей и установление порядка на всех ресурсах проекта.</li>
+                            <li><strong>1.8.</strong> Администраторами и Модераторами являются люди указанные в данном обсуждении: <a href="https://vk.ru/club236631021" target="_blank" rel="noopener">https://vk.ru/club236631021</a></li>
+                            <li><strong>1.9.</strong> Средства, потраченные на привилегии не возвращаются, они считаются добровольным пожертвованием в Проект.</li>
+                            <li><strong>1.10.</strong> Окончательное решение остается за Администраторами Проекта.</li>
+                        </ul>
+                    </div>
+                    <div class="rules-section">
+                        <h3>2. Применение ограничений к пользователю</h3>
+                        <ul>
+                            <li><strong>2.1.</strong> В случае нарушения пользователем настоящих правил, Администрация вправе применять к пользователю ограничения, предусмотренные соответствующим разделом настоящих правил. Перечисленные виды ограничений не являются исчерпывающими, и Администрация оставляет за собой право по своему усмотрению применять иные виды ограничений вплоть до постоянной блокировки аккаунта. В частности, Администрация вправе применить частичную или полную конфискацию всех виртуальных ценностей пользователя на Проекте или обнуление аккаунта.</li>
+                            <li><strong>2.2.</strong> При выборе ограничения Администрация учитывает вид и количество нарушений, а также предыдущие нарушения пользователем настоящих правил.</li>
+                            <li><strong>2.3.</strong> Администрация вправе по своему усмотрению применить к пользователю как одно, так и несколько ограничений одновременно, либо ограничиться предупреждением.</li>
+                            <li><strong>2.4.</strong> За нарушение настоящих правил пользователю может быть отказано в предоставлении игровых услуг или такие услуги могут быть ограничены полностью или частично без какого-либо предварительного уведомления.</li>
+                            <li><strong>2.5.</strong> В случае совершения пользователем грубых, неоднократных или комплексных нарушений Администрация вправе по своему усмотрению продублировать ограничения, применённые к пользователю.</li>
+                            <li><strong>2.6.</strong> Поскольку не всегда возможно точно определить те или иные нарушения правил, окончательное решение всегда остаётся за Администрацией.</li>
+                            <li><strong>2.7.</strong> Указанные ограничения могут быть применены в отношении любого аккаунта пользователя, нарушающего настоящие правила.</li>
+                            <li><strong>2.8.</strong> При учете нарушений, сотрудники Персонала принимают во внимание и нарушения, сделанные с твинк-аккаунтов. Данное положение распространяется на следующие пункты: 2.3.2, 2.5.3, 5.1, 5.2, 5.3, 5.4, 5.5, 7.2, 7.7, 7.8, 8.1, 9.5, 9.6.</li>
+                            <li><strong>2.9.</strong> Администрация вправе по своему усмотрению применить к пользователю любые ограничения за использование VPN, Proxy и т.п..</li>
+                        </ul>
+                    </div>
+                    <div class="rules-section">
+                        <h3>3. Помощники Администрации</h3>
+                        <ul>
+                            <li><strong>3.1.</strong> Помощники Администрации выбираются Администрацией из числа игроков по собственному усмотрению.</li>
+                            <li><strong>3.2.</strong> Помощники Администрации являются лицами, действующими от имени и в интересах Администрации на Проекте.</li>
+                            <li><strong>3.3.</strong> Деятельность помощников Администрации регламентируется внутренними инструкциями.</li>
+                            <li><strong>3.4.</strong> Запрещается публичное обсуждение действий Администрации и её помощников в чатах игры. В случае возникновения претензий к помощнику Администрации следует обращаться с жалобой на него в личные сообщения сообщества.</li>
+                            <li><strong>3.5.</strong> Деятельность Помощников Администрации осуществляется на добровольной основе.</li>
+                            <li><strong>3.6.</strong> Помощники Администрации, действуя от имени Администрации Проекта, имеют полное право не предоставлять игрокам доказательства на выданное наказание.</li>
+                        </ul>
+                    </div>
+                    <div class="rules-section">
+                        <h3>4. Иные положения</h3>
+                        <ul>
+                            <li><strong>4.1.</strong> Донатеры с префиксами Staff/Проект/Владелец/Спонсор и т.д. не являются Администрацией или Модерацией проекта. Модерация обозначается соответствующим префиксом: Кандидат (Хелпер на анархии), Мл.Модератор, Модератор, Модератор+, Ст./Гл.Модератор или галочкой справа от ника.</li>
+                        </ul>
+                    </div>
+                    <div class="rules-section">
+                        <h3>5. Права и обязанности игроков</h3>
+                        <ul>
+                            <li><strong>5.1.</strong> Игрок имеет право использовать все доступные ему возможности, если они не нарушают правила Проекта.</li>
+                            <li><strong>5.2.</strong> Игрок полностью отвечает за надежность своего пароля и доступа к аккаунту.</li>
+                            <li><strong>5.3.</strong> Игрок имеет право на добровольное пожертвование.</li>
+                            <li><strong>5.4.</strong> Игрок соглашается с тем, что потраченные им средства не будут возвращены.</li>
+                            <li><strong>5.5.</strong> Игроки, имеющие различные привилегии на сервере, ничем не отличаются от обычных игроков, кроме дополнительных косметических возможностей и полностью подчиняются Правилам проекта.</li>
+                            <li><strong>5.6.</strong> В случае отсутствия игрока более одного календарного месяца, все его данные, включая постройки на сервере и т.п. могут быть удалены без оповещения его об этом, а также на нём может быть сброшен пароль, и, если кто-либо зарегистрирует данный аккаунт, то он будет являться новым его владельцем.</li>
+                            <li><strong>5.7.</strong> Игрок обязан хранить чеки/сообщения о покупках для подтверждения владения аккаунтом в форс-мажорных обстоятельствах.</li>
+                            <li><strong>5.8.</strong> В случае выдачи игроку некорректного наказания, он имеет право оставить жалобу в соответствующем обсуждении в течение семи дней после получения наказания. В противном случае, Ваша жалоба будет отклонена.</li>
+                            <li><strong>5.9.</strong> Если минимальное время выдачи наказания больше, чем ограничение привилегии — игрок обязан выдать наказание на максимально допустимое время.</li>
+                            <li><strong>5.10.</strong> Любой игрок Проекта обязан предоставить доказательства (фото или видео) на выданное наказание по требованию Персонала (от кандидата в модераторы и выше) в кратчайшие сроки. Доказательства не должны содержать обработки. Игрок должен хранить их в течение 7-ми дней с момента выдачи наказания.</li>
+                            <li><strong>5.11</strong> Любой игрок может пожаловаться на других игроков.</li>
+                            <li><strong>5.12</strong> Игрок обязан сообщать о выявленных багах и недоработках Администрации сервера, в случае намеренного скрытия выявленных багов и недоработок, Администрация имеет право заблокировать или полностью удалить аккаунт игрока.</li>
+                            <li><strong>5.13</strong> Игрок обязан хранить доказательства всех нарушений, за которые им были выданы наказания в течение 7-ми дней после инцидента.</li>
+                        </ul>
+                    </div>
+                    <div class="rules-section">
+                        <h3>6. Права и обязанности Администрации</h3>
+                        <ul>
+                            <li><strong>6.1.</strong> Администрация проекта является самым высоким по званию лицом, которое в исключительных случаях может отклоняться от настоящих Правил и действовать на свое усмотрение.</li>
+                            <li><strong>6.2.</strong> Администрация не хранит пароли пользователей, а только их хэш-сумму.</li>
+                            <li><strong>6.3.</strong> Администрация не несет ответственности за аккаунты игроков, включая социальную инженерию, вирусы, подбор пароля и т.п..</li>
+                            <li><strong>6.4.</strong> Решения Администрации обжалованию не подлежат.</li>
+                            <li><strong>6.5.</strong> Администрация вправе выдавать любое наказание.</li>
+                            <li><strong>6.6.</strong> Жалобы на Администрацию не принимаются.</li>
+                            <li><strong>6.7.</strong> Администрация вправе забирать привилегии, и отказывать в обслуживании игрокам без объяснения причины.</li>
+                            <li><strong>6.8.</strong> Администрация вправе изменять возможности игровых привилегий как в лучшую, так и в худшую сторону, без каких-либо уведомлений.</li>
+                            <li><strong>6.9.</strong> Толкование правил сайта осуществляется только Главными Администраторами. Любые другие попытки истолковать правила в пользу любой из сторон признаются некорректными.</li>
+                            <li><strong>6.10.</strong> Администрация имеет право не объяснять причины блокировки аккаунтов. Также она не обязана предоставлять доказательства на блокировку.</li>
+                            <li><strong>6.11.</strong> Администратор вправе изъять у пользователя любое имущество, если пользователь не сможет доказать его честное (без использования запрещенных дополнительных программных средств – читов и т.д.) происхождение.</li>
+                            <li><strong>6.12.</strong> Администрация оставляет за собой право в одностороннем порядке изменять текущие правила с уведомлением пользователей посредством официального сообщества Проекта, находящимся на ресурсе "ВКонтакте".</li>
+                            <li><strong>6.13.</strong> Администрация ведет управление игровыми процессами и всем Проектом – исключительно по своему усмотрению.</li>
+                            <li><strong>6.14.</strong> Администрация оставляет за собой право проводить периодические обновления игрового мира (вайп). Вайп производятся Администрацией по истечении временного отрезка, далее которого нормальное функционирование сервисов невозможно, ввиду особенностей построения игрового процесса. Длительность вышеуказанного временного отрезка определяется администрацией самостоятельно, исходя из текущего положения дел. Вайп не является отказом пользователю в использовании платных дополнений, т.к. при этом не происходит отзыв лицензии на часть программного продукта или ограничения функционала этой части.</li>
+                        </ul>
+                    </div>
+                    <div class="rule-note">
+                        ※ Полная версия правил может быть дополнена. Следите за обновлениями в группе ВКонтакте.
+                    </div>
+                </div>
+            `
+        };
+
+        const sectionBtns = document.querySelectorAll('.section-btn');
+        const contentArea = document.getElementById('contentArea');
+        const rulesTab = document.getElementById('rulesTab');
+        const supportTab = document.getElementById('supportTab');
+
+        function setActivePage(pageId) {
+            sectionBtns.forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            rulesTab.classList.remove('active');
+            supportTab.classList.remove('active');
+            if (pages[pageId]) {
+                contentArea.innerHTML = pages[pageId];
+            } else {
+                contentArea.innerHTML = pages['privileges'];
+            }
+        }
+
+        sectionBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const page = e.currentTarget.dataset.page;
+                setActivePage(page);
+            });
+        });
+
+        rulesTab.addEventListener('click', (e) => {
+            e.preventDefault();
+            sectionBtns.forEach(btn => btn.classList.remove('active'));
+            rulesTab.classList.add('active');
+            supportTab.classList.remove('active');
+            contentArea.innerHTML = pages['rules'];
+        });
+
+        supportTab.addEventListener('click', (e) => {
+            e.preventDefault();
+            sectionBtns.forEach(btn => btn.classList.remove('active'));
+            supportTab.classList.add('active');
+            rulesTab.classList.remove('active');
+            contentArea.innerHTML = pages['support'];
+        });
+
+        setActivePage('privileges');
+    </script>
+</body>
+</html>
